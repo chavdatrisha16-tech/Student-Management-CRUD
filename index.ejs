@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management | CRUD App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div>
+        <p class="eyebrow">NODE.JS · EXPRESS · MONGODB</p>
+        <h1>Student Management</h1>
+        <p class="sub">Add, view, edit and delete student records.</p>
+      </div>
+      <a class="button" href="/students/new">+ Add Student</a>
+    </header>
+
+    <% if (message) { %><div class="notice"><%= message %></div><% } %>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Student Records</h2>
+        <span class="count"><%= students.length %> record(s)</span>
+      </div>
+      <% if (students.length === 0) { %>
+        <div class="empty">
+          <h3>No student records yet</h3>
+          <p>Add your first student to get started.</p>
+          <a class="button" href="/students/new">Add Student</a>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Actions</th></tr></thead>
+            <tbody>
+              <% students.forEach(student => { %>
+                <tr>
+                  <td class="student-name"><%= student.name %></td>
+                  <td><%= student.email %></td>
+                  <td><%= student.department %></td>
+                  <td><%= student.year %></td>
+                  <td class="actions">
+                    <a class="edit" href="/students/<%= student._id %>/edit">Edit</a>
+                    <form method="POST" action="/students/<%= student._id %>/delete" onsubmit="return confirm('Delete this student record?')">
+                      <button class="delete" type="submit">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+    <footer>Student Management CRUD Application · Built with Node.js, Express and MongoDB</footer>
+  </main>
+</body>
+</html>
